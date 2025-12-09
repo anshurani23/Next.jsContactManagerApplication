@@ -1,0 +1,40 @@
+import React from "react";
+import { getSession } from "../_components/_lib/session";
+import { getContacts } from "../api/contact";
+import ContactList from "../_components/ContactList";
+
+const ContactPage = async () => {
+  const user = await getSession(); //this will going to give us the user session or user information
+  if (!user) {
+    return (
+      <div>
+        please{" "}
+        <a href="/login" className="text-blue-500 hover:underline">
+          login
+        </a>{" "}
+        to view contacts
+      </div>
+    );
+  }
+  const contacts = await getContacts((user?.id));
+  console.log("contacts list=>", contacts);
+  if (!contacts || contacts.length === 0) {
+    return (
+      <div>
+        please{" "}
+        <a href="/contact/new" className="text-blue-500 hover:underline">
+          Add a contact
+        </a>{" "}
+        to your contacts list
+      </div>
+    );
+  }
+  return <div>
+    <div className="flex justify-between items-center mb-6">
+        <h1 className="text-2xl font-bold">Your Contacts</h1>
+        <a href="/contact/new" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded">Add Contact</a>
+    </div>
+    <ContactList contacts={contacts} />
+  </div>
+};
+export default ContactPage;

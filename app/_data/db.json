@@ -1,0 +1,42 @@
+{
+  "contacts": [
+    {
+      "id": "1",
+      "name": "John Doe",
+      "email": "john@test.com",
+      "userId": "1"
+    },
+    {
+      "name": "Radha ji",
+      "email": "test@test.com",
+      "userId": "1",
+      "id": "61d9"
+    },
+    {
+      "name": "Ajay C",
+      "email": "ajay@test.com",
+      "userId": "2",
+      "id": "a15b"
+    },
+    {
+      "id": "0ad9",
+      "name": "Anshu Rani",
+      "email": "test@test.com",
+      "userId": "1"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "name": "user1",
+      "email": "user1@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "2",
+      "name": "user2",
+      "email": "user2@gmail.com",
+      "password": "abcdef"
+    }
+  ]
+}
